@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Video Jualan</title>
+<style>
+html,body{margin:0;height:100%;background:#000;overflow:hidden}
+body{display:flex;align-items:center;justify-content:center}
+canvas{display:block;height:100vh;width:calc(100vh*9/16);max-width:100vw;max-height:calc(100vw*16/9)}
+</style>
+</head>
+<body>
+<canvas id="cv"></canvas>
+<script>
+/* ===================== UBAH DI SINI ===================== */
+const CONFIG = {
+  namaUsaha: "Keripik Bu Sari",            // maks 22 karakter, tampil di kemasan dan adegan 2
+  pembuka: "Camilan rapat bikin tangan",    // kalimat pembuka (masalah pembeli), maks 40 karakter
+  sorot: "berminyak?",                      // kata penutup kalimat pembuka yang disorot, maks 14 karakter
+  namaProduk: "Keripik Pedas Kering",       // maks 24 karakter
+  subjudul: "Renyah, pedas, tangan bersih", // maks 32 karakter
+  bentuk: "pouch",                          // pouch, botol, gelas, kotak, atau toples
+  tulisanKemasan: "PEDAS",                  // tulisan besar di kemasan, maks 8 karakter
+  keunggulan: [                             // tepat 3 baris, maks 34 karakter per baris
+    "Dibumbui kering, tidak berminyak",
+    "Toples kecil, pas di meja rapat",
+    "Dikirim hari yang sama"
+  ],
+  hargaLama: "Rp30.000",                    // harga coret, boleh "" kalau tidak ada promo
+  harga: "Rp25.000",
+  keteranganHarga: "per toples 200 gram",   // maks 26 karakter, boleh ""
+  ajakan: "Pesan lewat link di bio",        // tulisan tombol, maks 26 karakter
+  akun: "@namaakunmu",                      // nama akun di bagian bawah, boleh ""
+  warna: {
+    latar: "#17110D",    // latar belakang
+    aksen: "#FF8A1F",    // sorotan, harga, dan tombol
+    tulisan: "#FFFFFF",  // huruf
+    kemasan: "#C8401A"   // warna kemasan produk
+  }
+};
+/* ===================== SELESAI ========================== */
+
+const W=360,H=640,D=15,cv=document.getElementById('cv'),x=cv.getContext('2d');cv.width=W*2;cv.height=H*2;x.scale(2,2);
+const C=CONFIG,WR=C.warna,CX=170,MAXW=276;
+const cl=v=>Math.max(0,Math.min(1,v)),eo=t=>1-Math.pow(1-t,3),eio=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+const bk=t=>{const c1=1.9,c3=c1+1;return 1+c3*Math.pow(t-1,3)+c1*Math.pow(t-1,2)};
+const p=(t,a,d)=>cl((t-a)/d);
+function rr(X,Y,w,h,r){x.beginPath();if(x.roundRect)x.roundRect(X,Y,w,h,r);else{r=Math.min(r,w/2,h/2);x.moveTo(X+r,Y);x.arcTo(X+w,Y,X+w,Y+h,r);x.arcTo(X+w,Y+h,X,Y+h,r);x.arcTo(X,Y+h,X,Y,r);x.arcTo(X,Y,X+w,Y,r);x.closePath()}}
+function hex(c,a){c=c.replace('#','');if(c.length===3)c=c.split('').map(s=>s+s).join('');const n=parseInt(c,16);return 'rgba('+(n>>16&255)+','+(n>>8&255)+','+(n&255)+','+a+')'}
+function terang(c){c=c.replace('#','');if(c.length===3)c=c.split('').map(s=>s+s).join('');const n=parseInt(c,16);return (0.299*(n>>16&255)+0.587*(n>>8&255)+0.114*(n&255))>150}
+const diAksen=terang(WR.aksen)?'#1A0E04':'#FFFFFF',diKemasan=terang(WR.kemasan)?'#1A0E04':'#FFFFFF';
+function pas(s,max,font){x.font=font;s=String(s||'');if(x.measureText(s).width<=max)return s;while(s.length>1&&x.measureText(s+'…').width>max)s=s.slice(0,-1);return s+'…'}
+function muat(s,max,b,u,min,Y){s=String(s||'');while(u>min&&(x.font=b+' '+u+'px sans-serif',x.measureText(s).width>max))u-=.5;x.font=b+' '+u+'px sans-serif';x.fillText(pas(s,max,x.font),0,Y)}
+function bungkus(s,max,font){x.font=font;const k=String(s||'').split(/\s+/).filter(Boolean),b=[];let l='';k.forEach(w=>{const c=l?l+' '+w:w;if(x.measureText(c).width>max&&l){b.push(l);l=w}else l=c});if(l)b.push(l);return b}
+
+/* ---------- kemasan produk, digambar dengan kode ---------- */
+function kemasan(cx,cy,s,rot){x.save();x.translate(cx,cy);x.rotate(rot||0);x.scale(s,s);
+ const k=WR.kemasan,bt=C.bentuk;
+ x.fillStyle='rgba(0,0,0,.28)';x.beginPath();x.ellipse(0,92,62,10,0,0,7);x.fill();
+ const label=(y,w)=>{x.fillStyle='rgba(255,255,255,.92)';rr(-w/2,y,w,46,8);x.fill();x.fillStyle='#2A1A10';x.textAlign='center';
+  muat(C.namaUsaha,w-8,700,10,5,y+16);x.fillStyle=terang(WR.aksen)?(terang(WR.kemasan)?'#2A1A10':WR.kemasan):WR.aksen;muat(C.tulisanKemasan,w-8,900,20,9,y+39)};
+ if(bt==='botol'){x.fillStyle=k;rr(-34,-40,68,128,16);x.fill();rr(-16,-70,32,34,6);x.fill();x.fillStyle='#2B2B2B';rr(-19,-86,38,20,5);x.fill();
+  x.fillStyle='rgba(255,255,255,.22)';rr(-26,-30,8,104,4);x.fill();label(4,60)}
+ else if(bt==='gelas'){x.fillStyle='#E9E4DC';x.beginPath();x.moveTo(-46,-50);x.lineTo(46,-50);x.lineTo(34,88);x.lineTo(-34,88);x.closePath();x.fill();
+  x.fillStyle=k;x.beginPath();x.moveTo(-42,-20);x.lineTo(42,-20);x.lineTo(34,88);x.lineTo(-34,88);x.closePath();x.fill();
+  x.fillStyle='#F7F3EE';rr(-52,-62,104,14,7);x.fill();x.fillStyle=WR.aksen;rr(10,-110,8,52,4);x.fill();label(4,62)}
+ else if(bt==='kotak'){x.fillStyle=hex('#000000',.18);x.beginPath();x.moveTo(-50,-50);x.lineTo(-30,-70);x.lineTo(70,-70);x.lineTo(50,-50);x.closePath();x.fill();
+  x.fillStyle=k;rr(-60,-50,110,138,6);x.fill();x.fillStyle=hex('#000000',.22);x.beginPath();x.moveTo(50,-50);x.lineTo(70,-70);x.lineTo(70,68);x.lineTo(50,88);x.closePath();x.fill();label(4,90)}
+ else if(bt==='toples'){x.fillStyle='rgba(255,255,255,.16)';rr(-52,-50,104,138,22);x.fill();x.fillStyle=k;rr(-46,-20,92,104,18);x.fill();
+  x.fillStyle='#2B2B2B';rr(-46,-74,92,26,8);x.fill();x.fillStyle='rgba(255,255,255,.25)';rr(-40,-42,10,110,5);x.fill();label(10,76)}
+ else{x.fillStyle=k;x.beginPath();x.moveTo(-54,-76);x.lineTo(54,-76);x.quadraticCurveTo(62,10,58,86);x.lineTo(-58,86);x.quadraticCurveTo(-62,10,-54,-76);x.closePath();x.fill();
+  x.fillStyle='rgba(0,0,0,.2)';x.fillRect(-54,-66,108,5);x.fillStyle='rgba(255,255,255,.18)';x.beginPath();x.moveTo(-40,-56);x.quadraticCurveTo(-48,10,-44,74);x.lineTo(-36,74);x.quadraticCurveTo(-40,10,-32,-56);x.closePath();x.fill();label(-6,84)}
+ x.restore()}
+
+/* ---------- latar ---------- */
+const BT=[...Array(22)].map((_,i)=>({a:(i*137.5)%360,r:40+(i*53)%170,s:1+(i%3),v:.12+(i%5)*.05}));
+function latar(t){x.fillStyle=WR.latar;x.fillRect(0,0,W,H);
+ const gy=150+Math.sin(t*.6)*12,g=x.createRadialGradient(CX,gy,10,CX,gy,300);g.addColorStop(0,hex(WR.aksen,.30));g.addColorStop(1,hex(WR.aksen,0));x.fillStyle=g;x.fillRect(0,0,W,H);
+ BT.forEach(b=>{const a=(b.a+t*12*b.v*10)*Math.PI/180;x.fillStyle=hex(WR.tulisan,.08+b.v*.3);x.beginPath();x.arc(CX+Math.cos(a)*b.r*1.2,300+Math.sin(a)*b.r*1.5,b.s,0,7);x.fill()})}
+
+function teks(s,X,Y,font,warna,al){x.font=font;x.fillStyle=warna;x.textAlign=al||'center';x.fillText(s,X,Y)}
+function masukKeluar(t,a,b){const i=eo(p(t,a,.45)),o=eio(p(t,b-.35,.35));return {al:i*(1-o),dy:(1-i)*26-o*30}}
+
+function draw(t){latar(t);
+ /* ADEGAN 1: kalimat pembuka, detik 0 sampai 3 */
+ if(t<3.05){const m=masukKeluar(t,.1,3);x.globalAlpha=m.al;
+  const f='800 30px sans-serif',l=bungkus(C.pembuka,MAXW,f),tg=l.length*38+52,y0=250-tg/2+m.dy;
+  l.forEach((s,i)=>teks(s,CX,y0+30+i*38,f,WR.tulisan));
+  const sp=bk(p(t,.7,.5)),sw=Math.min(MAXW,(x.font='800 30px sans-serif',x.measureText(C.sorot).width)+26),sy=y0+30+l.length*38-26;
+  x.save();x.translate(CX,sy+19);x.scale(sp,sp);x.rotate(-.03);x.fillStyle=WR.aksen;rr(-sw/2,-21,sw,42,10);x.fill();
+  teks(pas(C.sorot,sw-20,'800 30px sans-serif'),0,11,'800 30px sans-serif',diAksen);x.restore();x.globalAlpha=1}
+ /* ADEGAN 2: produk, detik 3 sampai 7 */
+ if(t>=2.9&&t<7.05){const m=masukKeluar(t,3.0,7),j=eo(p(t,3.05,.8));x.globalAlpha=m.al;
+  const naik=Math.sin((t-3)*1.8)*5,rot=(1-j)*-.35;kemasan(CX,236+(1-j)*220+naik+Math.min(0,m.dy),1.35,rot);
+  const k=p(t,3.5,.35);if(k>0&&k<1){x.strokeStyle=hex(WR.aksen,1-k);x.lineWidth=2;for(let i=0;i<8;i++){const a=i*Math.PI/4;x.beginPath();x.moveTo(CX+Math.cos(a)*(90+k*40),236+Math.sin(a)*(110+k*40));x.lineTo(CX+Math.cos(a)*(100+k*60),236+Math.sin(a)*(120+k*60));x.stroke()}}
+  const n=eo(p(t,3.7,.5)),s2=eo(p(t,4.0,.5));
+  x.globalAlpha=m.al*n;x.fillStyle=WR.tulisan;x.textAlign='center';x.save();x.translate(CX,0);muat(C.namaProduk,MAXW,800,26,17,402+(1-n)*18);x.restore();
+  x.globalAlpha=m.al*s2;x.fillStyle=hex(WR.tulisan,.8);x.textAlign='center';x.save();x.translate(CX,0);muat(C.subjudul,MAXW,600,15,11,430+(1-s2)*14);x.restore();x.globalAlpha=1}
+ /* ADEGAN 3: tiga keunggulan, detik 7 sampai 11 */
+ if(t>=6.9&&t<11.05){const m=masukKeluar(t,7,11);x.globalAlpha=m.al;
+  kemasan(CX,150+m.dy,.62,Math.sin(t*1.4)*.05);
+  (C.keunggulan||[]).slice(0,3).forEach((s,i)=>{const a=eo(p(t,7.25+i*.5,.45));if(a<=0)return;const y=258+i*76+m.dy;
+   x.globalAlpha=m.al*a;x.save();x.translate((1-a)*-120,0);x.fillStyle=hex(WR.tulisan,.09);rr(CX-MAXW/2,y,MAXW,62,16);x.fill();x.strokeStyle=hex(WR.tulisan,.16);x.lineWidth=1.5;x.stroke();
+   x.fillStyle=WR.aksen;x.beginPath();x.arc(CX-MAXW/2+30,y+31,17,0,7);x.fill();teks(String(i+1),CX-MAXW/2+30,y+38,'800 18px sans-serif',diAksen);
+   const f='600 14px sans-serif',l=bungkus(s,MAXW-70,f).slice(0,2);l.forEach((b,j)=>teks(pas(b,MAXW-70,f),CX-MAXW/2+58,y+(l.length>1?27+j*18:36),f,WR.tulisan,'left'));x.restore()});x.globalAlpha=1}
+ /* ADEGAN 4: harga dan ajakan, detik 11 sampai 15 */
+ if(t>=10.9){const i=eo(p(t,11,.45));x.globalAlpha=i;
+  teks('Cuma',CX,C.hargaLama?190:214,'600 18px sans-serif',hex(WR.tulisan,.8));
+  if(C.hargaLama){const f='700 20px sans-serif';teks(C.hargaLama,CX,224,f,hex(WR.tulisan,.55));x.font=f;const w=x.measureText(C.hargaLama).width,c=eo(p(t,11.3,.35));
+   x.strokeStyle=WR.aksen;x.lineWidth=3;x.beginPath();x.moveTo(CX-w/2-4,218);x.lineTo(CX-w/2-4+(w+8)*c,213);x.stroke()}
+  const hs=bk(p(t,11.45,.6));x.save();x.translate(CX,284);x.scale(hs,hs);teks(pas(C.harga,MAXW,'900 54px sans-serif'),0,18,'900 54px sans-serif',WR.aksen);x.restore();
+  if(C.keteranganHarga){x.globalAlpha=i*eo(p(t,11.8,.4));teks(pas(C.keteranganHarga,MAXW,'600 14px sans-serif'),CX,334,'600 14px sans-serif',hex(WR.tulisan,.75))}
+  const tb=eo(p(t,12,.5)),dn=t>12.5?1+Math.sin((t-12.5)*6)*.035:1;x.globalAlpha=tb;x.save();x.translate(CX,404+(1-tb)*30);x.scale(dn,dn);
+  const f='800 17px sans-serif',tw=Math.min(MAXW,(x.font=f,x.measureText(C.ajakan).width)+52);x.fillStyle=WR.aksen;rr(-tw/2,-26,tw,52,26);x.fill();
+  teks(pas(C.ajakan,tw-30,f),0,6,f,diAksen);x.restore();
+  x.globalAlpha=tb;kemasan(CX+108,470,.42,.18+Math.sin(t*2)*.05);x.globalAlpha=1}
+ /* nama akun, selalu tampil */
+ if(C.akun){teks(pas(C.akun,MAXW,'600 13px sans-serif'),CX,540,'600 13px sans-serif',hex(WR.tulisan,.5))}
+}
+
+let t0=performance.now();cv.addEventListener('click',()=>t0=performance.now());
+window.__draw=draw;
+function loop(n){draw(Math.min(D-.001,((n-t0)/1000)%(D+1)));requestAnimationFrame(loop)}requestAnimationFrame(loop);
+
+/* Tombol "Unduh video": merekam satu putaran animasi langsung dari kanvas lalu menyimpannya sebagai file video. Tidak perlu perekam layar. */
+(function(){
+ const b=document.createElement('button');b.type='button';b.textContent='⬇ Unduh video';
+ b.style.cssText='position:fixed;right:12px;bottom:12px;z-index:9;padding:10px 16px;border:0;border-radius:22px;background:#E8752A;color:#fff;font:600 14px system-ui,sans-serif;box-shadow:0 2px 10px rgba(0,0,0,.35);cursor:pointer';
+ document.body.appendChild(b);
+ b.onclick=function(){
+  if(b.disabled)return;
+  if(!window.MediaRecorder||!cv.captureStream){b.textContent='Browser ini belum bisa, buka di Chrome';return}
+  const tipe=['video/mp4;codecs=avc1','video/mp4','video/webm;codecs=vp9','video/webm'].find(x=>MediaRecorder.isTypeSupported(x));
+  const rec=new MediaRecorder(cv.captureStream(30),tipe?{mimeType:tipe,videoBitsPerSecond:8000000}:{});
+  const pot=[];rec.ondataavailable=e=>{if(e.data&&e.data.size)pot.push(e.data)};
+  rec.onstop=()=>{const jenis=rec.mimeType||tipe||'video/webm',bl=new Blob(pot,{type:jenis}),a=document.createElement('a');
+   a.href=URL.createObjectURL(bl);a.download=(C.namaUsaha||'video-jualan').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')+'-video-jualan'+(jenis.indexOf('mp4')>=0?'.mp4':'.webm');
+   document.body.appendChild(a);a.click();a.remove();b.disabled=false;b.textContent='✓ Tersimpan. Unduh lagi'};
+  b.disabled=true;t0=performance.now();rec.start(250);
+  let s=D;b.textContent='Merekam… '+s+' dtk';
+  const iv=setInterval(()=>{s--;b.textContent='Merekam… '+Math.max(0,s)+' dtk'},1000);
+  setTimeout(()=>{clearInterval(iv);b.textContent='Menyimpan…';rec.stop()},D*1000+120);
+ };
+})();
+</script>
+</body>
+</html>

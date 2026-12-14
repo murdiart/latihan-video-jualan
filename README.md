@@ -1,129 +1,74 @@
-# Latihan Bikin Video Jualan Pakai Repo
+# Video Jualan 15 Detik untuk Claude
 
-Latihan gratis dari [murdi.art](https://murdiart-gratis.netlify.app). Di sini kamu belajar membuat video jualan 15 detik (ukuran Reels, TikTok, dan Shorts) dengan **HyperFrames**, repo open source untuk mengubah HTML menjadi video. Semuanya dari browser, tanpa memasang apa pun di laptop.
+Skill gratis dari **murdi.art** untuk UMKM. Pasang sekali di Claude, lalu cukup tulis satu kalimat tentang produkmu. Claude membuatkan video jualan 15 detik yang tegak (pas untuk Reels, TikTok, Shorts, dan status WA), lengkap dengan tombol **Unduh video**.
 
-**Yang kamu butuhkan:** akun GitHub gratis dan laptop atau komputer. Bisa dari HP, tapi layarnya terlalu kecil untuk mengedit.
+Tidak perlu bisa ngoding. Tidak perlu akun GitHub. Cukup akun Claude gratis.
 
-**Hasil akhir:** satu file video MP4 berisi produkmu sendiri, siap diunggah.
+![Contoh hasil video jualan](contoh/contoh-hasil.jpg)
 
----
-
-## Mulai di sini (sekali saja)
-
-1. Masuk ke GitHub. Belum punya akun? Daftar gratis di github.com.
-2. Di halaman repo ini, ketuk tombol hijau **Use this template**, lalu pilih **Create a new repository**.
-3. Isi **Repository name** dengan `video-jualan-ku`, biarkan pilihan lainnya, lalu ketuk **Create repository**.
-4. Di repo barumu, ketuk tombol hijau **Code**, pilih tab **Codespaces**, lalu ketuk **Create codespace on main**.
-5. Tunggu sekitar 3 sampai 5 menit. Codespaces sedang memasang semua alat untukmu. Selesai kalau di bawah ada jendela **Terminal** yang siap diketik.
-
-> **Hemat kuota.** Akun GitHub gratis dapat 120 core hour Codespaces per bulan, setara 60 jam dengan mesin 2 core. Selesai latihan, buka github.com/codespaces, ketuk tanda **...** di codespace-mu, lalu pilih **Stop codespace**.
+Contoh videonya ada di folder `contoh`, file `contoh-hasil.mp4`.
 
 ---
 
-## Latihan 1: Video pertamamu
+## Ini repo untuk apa?
 
-**Tujuan:** merasakan alurnya dari awal sampai jadi MP4.
+Untuk membuat video jualan pendek dari kalimat biasa. Isi videonya empat bagian:
 
-1. Ketuk di jendela **Terminal**, ketik perintah ini, lalu tekan Enter:
-   ```
-   npm run render
-   ```
-2. Tunggu sekitar 1 menit sampai muncul tulisan selesai.
-3. Di panel kiri muncul file `video-jualan.mp4`. Klik kanan file itu, lalu pilih **Download**.
+1. **Kalimat pembuka.** Masalah yang dirasakan pembelimu.
+2. **Produk.** Gambar kemasan dengan nama usahamu.
+3. **Tiga keunggulan.** Alasan orang membeli.
+4. **Harga dan ajakan.** Contohnya "Pesan lewat WhatsApp".
 
-**Berhasil kalau:** video 15 detik Keripik Bu Sari terputar di laptopmu.
+Bentuk kemasan bisa dipilih: pouch, botol, gelas, kotak, atau toples. Warnanya bisa disesuaikan dengan merekmu.
 
----
+## Yang kamu butuhkan
 
-## Latihan 2: Ganti tulisan dan warna
+- Akun **Claude** (paket gratis sudah cukup).
+- Fitur **Code execution and file creation** dalam keadaan menyala. Letaknya di Settings, bagian Capabilities.
+- Laptop atau komputer untuk memasang. Setelah terpasang, kamu bisa memakainya dari HP juga.
+- Browser **Chrome** supaya tombol Unduh video lancar.
 
-**Tujuan:** video yang sama, tapi berisi usahamu.
+## Cara pasang (sekali saja)
 
-1. Buka file `index.html` dari panel kiri.
-2. Cari tulisan `LATIHAN 2` (tekan Ctrl+F, atau Cmd+F di Mac).
-3. Ganti kalimat pembuka, tiga keunggulan, harga, dan cara pesan dengan milikmu. Ganti juga `@namaakunmu` di bagian bawah.
-4. Di bagian atas, ganti tiga kode warna. Contoh `#0F3D2E` untuk hijau tua.
-5. Mau lihat hasilnya tanpa render? Ketik `npm run dev` di Terminal. Ketuk **Open in Browser** yang muncul di pojok kanan bawah. Pratinjaunya ikut berubah setiap kamu menyimpan file. Tekan Ctrl+C di Terminal untuk menutupnya.
-6. Ketik `npm run render` lagi, lalu unduh videonya.
+1. Unduh file **video-jualan.zip** dari halaman Releases di repo ini (lihat kolom kanan, tulisan **Releases**). Atau langsung pakai link ini:
+   https://github.com/itonx89/latihan-video-jualan/releases/latest/download/video-jualan.zip
+2. Jangan dibuka atau diekstrak. Biarkan tetap berupa file ZIP.
+3. Buka **claude.ai**, masuk ke **Customize**, lalu pilih **Skills**.
+4. Klik tombol **+**, pilih **Create skill**, lalu **Upload a skill**.
+5. Pilih file **video-jualan.zip** tadi.
+6. Pastikan skill **video-jualan** sudah menyala di daftar.
 
-**Tips:** kalimat yang terlalu panjang akan keluar dari layar. Usahakan tiap keunggulan di bawah 35 huruf.
+## Cara pakai
 
----
+Buka chat baru di Claude, lalu tulis kalimat seperti ini:
 
-## Latihan 3: Pakai foto produkmu
+```
+/video-jualan buatkan video jualan es kopi susu gula aren. Nama usaha Kopi Teras Pak Damar, harga 12 ribu per gelas, pesan lewat WhatsApp, warna hijau tua dan krem.
+```
 
-**Tujuan:** produk di video adalah produkmu sendiri.
+Claude akan menampilkan videonya langsung di chat. Ketuk **⬇ Unduh video**, tunggu 15 detik, dan videonya tersimpan.
 
-1. Siapkan foto produk dengan latar polos. Foto dari HP sudah cukup.
-2. Seret foto itu dari laptop ke folder `assets` di panel kiri.
-3. Klik kanan fotonya, pilih **Rename**, lalu ganti namanya jadi `produk.jpg` (atau `produk.png` kalau fotomu PNG).
-4. Di `index.html`, cari `LATIHAN 3`. Ganti `assets/produk.svg` menjadi `assets/produk.jpg`.
-5. Ganti juga nama produk dan kalimat di bawahnya.
-6. Render lagi.
+Mau diubah? Cukup balas dengan kalimat biasa, misalnya "ganti harganya jadi 15 ribu" atau "pakai bentuk botol".
 
-**Kalau fotonya tidak muncul:** nama file harus sama persis, termasuk huruf besar dan kecil. `Produk.JPG` berbeda dengan `produk.jpg`.
+## Yang perlu diingat
 
----
+- Harga, diskon, dan klaim di video harus sesuai kenyataan usahamu.
+- Videonya tanpa musik. Tambahkan musik saat mengunggah, atau di aplikasi edit video.
+- Pasang skill hanya dari sumber yang kamu percaya. Skill ini bisa kamu baca isinya di folder `video-jualan`.
 
-## Latihan 4: Tambah adegan baru
+## Isi repo ini
 
-**Tujuan:** memahami cara kerja waktu di HyperFrames. Kita tambah adegan ulasan pembeli di detik 15 sampai 19.
-
-1. Di `index.html`, cari tulisan `LATIHAN 4: adegan baru ditaruh di sini`. Tempel ini tepat di bawahnya:
-   ```html
-         <section id="adegan5" class="clip" data-start="15" data-duration="4" data-track-index="0">
-           <div class="kecil" style="margin:0 0 30px">Kata pembeli</div>
-           <div class="besar" id="ulasan" style="font-size:54px">"Rapat jadi lebih santai, keyboard tetap bersih."</div>
-           <div class="kecil" id="pengulas">Rina, Jakarta</div>
-         </section>
-   ```
-2. Cari `LATIHAN 4: animasi adegan baru`. Tempel ini tepat di bawahnya:
-   ```js
-         tl.from("#ulasan", { y: 60, opacity: 0, duration: 0.7, ease: "power3.out" }, 15.2);
-         tl.from("#pengulas", { opacity: 0, duration: 0.5 }, 15.9);
-   ```
-3. Video sekarang 19 detik. Ganti dua angka `data-duration="15"` menjadi `19`, yaitu di baris `data-composition-id="main"` dan di baris `<audio`.
-4. Ketik `npm run check`. Kalau tertulis **Check passed**, render lagi.
-
-**Yang perlu dipahami:** `data-start` itu detik mulai, `data-duration` itu lamanya. Angka terakhir di baris animasi adalah detik ke berapa animasinya mulai. Pakai ulasan asli dari pembelimu, dengan izin mereka.
-
----
-
-## Latihan 5: Minta AI yang menulis
-
-**Tujuan:** mengubah video dengan bantuan AI gratis, tanpa menulis kode sendiri.
-
-1. Buka `index.html`, tekan Ctrl+A lalu Ctrl+C untuk menyalin semuanya.
-2. Buka ChatGPT, Claude, atau Gemini versi gratis. Tempel kalimat ini, lalu tempel isi file di bawahnya:
-   ```
-   Ini file video HyperFrames (HTML yang dirender jadi video). Tolong ubah supaya [TULIS PERMINTAANMU, misalnya: kalimat pembuka muncul huruf demi huruf seperti diketik]. Jangan ubah ukuran 1080x1920 dan jangan hapus baris window.__timelines. Kirim ulang file lengkapnya.
-   ```
-3. Salin jawaban AI, buka lagi `index.html`, tekan Ctrl+A, lalu tempel.
-4. Ketik `npm run check`. Kalau ada error, salin pesan errornya ke AI yang sama dan minta diperbaiki.
-5. Render, lalu unduh.
-
-**Ide permintaan:** tulisan diketik huruf demi huruf, foto produk berputar pelan, latar berganti warna di tiap adegan, atau tambah stiker "PROMO" yang berkedip.
-
----
-
-## Kalau macet
-
-| Masalah | Coba ini |
+| Folder atau file | Isinya |
 |---|---|
-| Render gagal atau tertulis error | Ketik `npm run check`, baca baris yang ditandai merah |
-| Tertulis Chrome tidak ditemukan | Ketik `npx -y hyperframes@0.10.44 browser ensure` |
-| Pratinjau tidak terbuka | Buka tab **Ports** di bawah, ketuk ikon bola dunia di baris 3002 |
-| Codespace tidak bisa dibuat | Kuota gratis bulan ini mungkin habis. Tunggu bulan depan atau hapus codespace lama |
-
----
+| `video-jualan/SKILL.md` | Petunjuk untuk Claude |
+| `video-jualan/templates/video-jualan.html` | Cetakan video yang sudah diuji |
+| `contoh/` | Contoh hasil video dan gambarnya |
 
 ## Lisensi
 
-- Template latihan ini boleh kamu pakai dan ubah untuk usahamu sendiri.
-- HyperFrames berlisensi Apache 2.0, gratis termasuk untuk penggunaan komersial.
-- Animasi memakai GSAP lewat CDN, dengan lisensi standar tanpa biaya dari GSAP.
-- Huruf Plus Jakarta Sans berlisensi SIL Open Font License (lihat `assets/font/OFL-LICENSE.txt`).
-- Musik `assets/musik.m4a` adalah musik orisinal murdi.art, bebas dipakai di videomu.
-- Keripik Bu Sari adalah contoh rekaan.
+MIT. Boleh dipakai untuk usaha sendiri maupun klien, gratis.
 
-Dibuat oleh murdi.art · PT Murdiart Digital Indonesia · [Free Product lainnya](https://murdiart-gratis.netlify.app) · [murdiart.com](https://murdiart.com)
+---
+
+Dibuat oleh **murdi.art** (PT Murdiart Digital Indonesia).
+Bahan gratis lainnya ada di https://murdiart-gratis.netlify.app dan channel Telegram murdi.art (https://t.me/+MIaRnkvPvfQ0MTU9). Kebutuhan digital lainnya di https://murdiart.com
