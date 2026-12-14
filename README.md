@@ -30,8 +30,8 @@ Bentuk kemasan bisa dipilih: pouch, botol, gelas, kotak, atau toples. Warnanya b
 
 ## Cara pasang (sekali saja)
 
-1. Unduh file **video-jualan.zip** dari halaman Releases di repo ini (lihat kolom kanan, tulisan **Releases**). Atau langsung pakai link ini:
-   https://github.com/itonx89/latihan-video-jualan/releases/latest/download/video-jualan.zip
+1. Unduh file **video-jualan.zip** di daftar file repo ini. Klik nama filenya, lalu klik ikon unduh (panah ke bawah) di kanan atas. Atau langsung pakai link ini:
+   https://github.com/itonx89/latihan-video-jualan/raw/main/video-jualan.zip
 2. Jangan dibuka atau diekstrak. Biarkan tetap berupa file ZIP.
 3. Buka **claude.ai**, masuk ke **Customize**, lalu pilih **Skills**.
 4. Klik tombol **+**, pilih **Create skill**, lalu **Upload a skill**.
@@ -63,6 +63,7 @@ Mau diubah? Cukup balas dengan kalimat biasa, misalnya "ganti harganya jadi 15 r
 | `video-jualan/SKILL.md` | Petunjuk untuk Claude |
 | `video-jualan/templates/video-jualan.html` | Cetakan video yang sudah diuji |
 | `contoh/` | Contoh hasil video dan gambarnya |
+| `video-jualan.zip` | File yang kamu pasang di Claude |
 
 ## Lisensi
 
