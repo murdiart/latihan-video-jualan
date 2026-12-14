@@ -1,0 +1,31 @@
+{
+  "name": "Latihan Video Jualan murdi.art",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:1-22-bookworm",
+  "postCreateCommand": "sudo apt-get update && sudo apt-get install -y ffmpeg && npx -y playwright@1.49.1 install-deps chromium && npx -y hyperframes@0.10.44 browser ensure",
+  "forwardPorts": [
+    3002
+  ],
+  "portsAttributes": {
+    "3002": {
+      "label": "Pratinjau video",
+      "onAutoForward": "openBrowser"
+    }
+  },
+  "customizations": {
+    "codespaces": {
+      "openFiles": [
+        "README.md",
+        "index.html"
+      ]
+    },
+    "vscode": {
+      "settings": {
+        "workbench.startupEditor": "none",
+        "files.autoSave": "afterDelay"
+      }
+    }
+  },
+  "hostRequirements": {
+    "cpus": 2
+  }
+}
