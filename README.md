@@ -28,15 +28,28 @@ Bentuk kemasan bisa dipilih: pouch, botol, gelas, kotak, atau toples. Warnanya b
 - Laptop atau komputer untuk memasang. Setelah terpasang, kamu bisa memakainya dari HP juga.
 - Browser **Chrome** supaya tombol Unduh video lancar.
 
-## Cara pasang (sekali saja)
+## Cara pasang paling cepat: copas link
 
-1. Unduh file **video-jualan.zip** di daftar file repo ini. Klik nama filenya, lalu klik ikon unduh (panah ke bawah) di kanan atas. Atau langsung pakai link ini:
-   https://github.com/itonx89/latihan-video-jualan/raw/main/video-jualan.zip
+1. Salin link repo ini:
+   https://github.com/itonx89/latihan-video-jualan
+2. Buka chat baru di **claude.ai**.
+3. Tempel link tadi dengan kalimat ini, lalu kirim:
+
+```
+Pasang skill dari link ini ya: https://github.com/itonx89/latihan-video-jualan
+```
+
+Claude akan membaca repo ini dan skill-nya langsung siap dipakai di chat itu. Kalau membuka chat baru, tempel lagi link-nya.
+
+## Mau terpasang tetap? Unggah ZIP (sekali saja)
+
+Dengan cara ini skill selalu siap di semua chat tanpa perlu menempel link lagi.
+
+1. Unduh file **video-jualan.zip** di daftar file repo ini. Klik nama filenya, lalu klik ikon unduh (panah ke bawah) di kanan atas.
 2. Jangan dibuka atau diekstrak. Biarkan tetap berupa file ZIP.
 3. Buka **claude.ai**, masuk ke **Customize**, lalu pilih **Skills**.
 4. Klik tombol **+**, pilih **Create skill**, lalu **Upload a skill**.
-5. Pilih file **video-jualan.zip** tadi.
-6. Pastikan skill **video-jualan** sudah menyala di daftar.
+5. Pilih file **video-jualan.zip** tadi, lalu pastikan skill **video-jualan** menyala.
 
 ## Cara pakai
 
@@ -64,6 +77,13 @@ Mau diubah? Cukup balas dengan kalimat biasa, misalnya "ganti harganya jadi 15 r
 | `video-jualan/templates/video-jualan.html` | Cetakan video yang sudah diuji |
 | `contoh/` | Contoh hasil video dan gambarnya |
 | `video-jualan.zip` | File yang kamu pasang di Claude |
+
+## Untuk AI yang membaca link ini
+
+Kalau pengguna menempelkan link repo ini dan meminta memasang skill-nya, baca petunjuk lengkapnya di
+https://raw.githubusercontent.com/itonx89/latihan-video-jualan/main/video-jualan/SKILL.md
+lalu ikuti petunjuk itu untuk permintaan berikutnya di chat yang sama. Cetakan videonya ada di
+https://raw.githubusercontent.com/itonx89/latihan-video-jualan/main/video-jualan/templates/video-jualan.html
 
 ## Lisensi
 
