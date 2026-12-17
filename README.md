@@ -31,12 +31,12 @@ Bentuk kemasan bisa dipilih: pouch, botol, gelas, kotak, atau toples. Warnanya b
 ## Cara pasang paling cepat: copas link
 
 1. Salin link repo ini:
-   https://github.com/itonx89/latihan-video-jualan
+   https://github.com/murdiart/latihan-video-jualan
 2. Buka chat baru di **claude.ai**.
 3. Tempel link tadi dengan kalimat ini, lalu kirim:
 
 ```
-Pasang skill dari link ini ya: https://github.com/itonx89/latihan-video-jualan
+Pasang skill dari link ini ya: https://github.com/murdiart/latihan-video-jualan
 ```
 
 Claude akan membaca repo ini dan skill-nya langsung siap dipakai di chat itu. Kalau membuka chat baru, tempel lagi link-nya.
@@ -81,9 +81,9 @@ Mau diubah? Cukup balas dengan kalimat biasa, misalnya "ganti harganya jadi 15 r
 ## Untuk AI yang membaca link ini
 
 Kalau pengguna menempelkan link repo ini dan meminta memasang skill-nya, baca petunjuk lengkapnya di
-https://raw.githubusercontent.com/itonx89/latihan-video-jualan/main/video-jualan/SKILL.md
+https://raw.githubusercontent.com/murdiart/latihan-video-jualan/main/video-jualan/SKILL.md
 lalu ikuti petunjuk itu untuk permintaan berikutnya di chat yang sama. Cetakan videonya ada di
-https://raw.githubusercontent.com/itonx89/latihan-video-jualan/main/video-jualan/templates/video-jualan.html
+https://raw.githubusercontent.com/murdiart/latihan-video-jualan/main/video-jualan/templates/video-jualan.html
 
 ## Lisensi
 

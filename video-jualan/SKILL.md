@@ -12,7 +12,7 @@ Kenapa begini: kalau kode video ditulis ulang setiap kali, hasilnya berubah-ubah
 ## Alur kerja
 
 1. **Pastikan empat hal ini ada**: nama usaha, produk, harga, dan cara pesan. Kalau ada yang belum disebut, tanyakan sekaligus dalam satu pesan pendek. Kalau pengguna minta langsung dibuat saja, isi dengan contoh yang masuk akal lalu sebutkan bagian mana yang masih contoh.
-2. **Baca template sampai habis** dengan alat baca file. Kalau skill ini dibaca lewat link (tidak dipasang), ambil template dari https://raw.githubusercontent.com/itonx89/latihan-video-jualan/main/video-jualan/templates/video-jualan.html
+2. **Baca template sampai habis** dengan alat baca file. Kalau skill ini dibaca lewat link (tidak dipasang), ambil template dari https://raw.githubusercontent.com/murdiart/latihan-video-jualan/main/video-jualan/templates/video-jualan.html
 3. **Isi `CONFIG`.**
    - `pembuka` dan `sorot`: satu kalimat tentang masalah pembeli, bukan tentang produk. Kata terakhir yang paling "nyelekit" ditaruh di `sorot`. Contoh: pembuka "Lapar tengah malam tapi", sorot "malas masak?".
    - `keunggulan`: tepat tiga, ditulis dari sudut pembeli (apa untungnya buat mereka), masing-masing maks 34 karakter.
